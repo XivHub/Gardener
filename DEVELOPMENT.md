@@ -17,5 +17,5 @@ The build writes `Gardener.dll` and a packaged `latest.zip` under `Gardener/bin/
 
 Bump `<Version>` in `Gardener/Gardener.csproj` so Dalamud sees an update, then run `./publish.sh` from the repo
 root. It first drift-checks the bundled seed and crossbreed tables (`tools/build_data.py --check`)
-and the Spanish strings (`tools/check_loc.py --check`), then calls `publish-plugin`. It builds Release and replaces Gardener's entry in the XIV Hub `pluginmaster.json`, leaving the
+and the Spanish strings (`tools/check_loc.py --check`), then calls `publish-plugin`. It builds Release and replaces Gardener's entry in the XivHub `pluginmaster.json`, leaving the
 other plugins alone.

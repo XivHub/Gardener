@@ -345,7 +345,7 @@
     <comment>ConfigWindow.DrawThemeSection section header.</comment>
   </data>
   <data name="Config_Theme_SharedNote" xml:space="preserve">
-    <value>Shared with every XIV Hub plugin.</value>
+    <value>Shared with every XivHub plugin.</value>
     <comment>ConfigWindow.DrawThemeSection, note above the shared theme editor.</comment>
   </data>
   <data name="Config_Developer_Header" xml:space="preserve">
