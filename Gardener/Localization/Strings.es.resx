@@ -102,9 +102,6 @@
   <data name="Soil_DoesLaNoscean" xml:space="preserve">
     <value>{0} mejora la calidad.</value>
   </data>
-  <data name="Config_WindowTitle" xml:space="preserve">
-    <value>Configuración de Gardener</value>
-  </data>
   <data name="Config_Language_Label" xml:space="preserve">
     <value>Idioma de la interfaz</value>
   </data>
@@ -254,9 +251,6 @@
   </data>
   <data name="Config_Data_GapSoilMissing" xml:space="preserve">
     <value>Tierras en vivo que faltan en la tabla de tierras</value>
-  </data>
-  <data name="Config_GapCountHeader" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="Config_Theme_Header" xml:space="preserve">
     <value>Apariencia</value>
@@ -584,9 +578,6 @@
   </data>
   <data name="Goal_PickerSearchHint" xml:space="preserve">
     <value>Buscar</value>
-  </data>
-  <data name="Goal_PickerRowLabel" xml:space="preserve">
-    <value>{0}   {1}</value>
   </data>
   <data name="Goal_TagGatherable" xml:space="preserve">
     <value>puedes comprarlo o recolectarlo</value>
@@ -1468,5 +1459,29 @@
   <data name="Goal_ObtainSoilNoteSame" xml:space="preserve">
     <value>Más adelante en esta ruta también necesitarás {0}.</value>
     <comment>GoalRoute.AddObtainSteps, primer paso de obtencion, cuando las dos preferencias de tierra resuelven al mismo objeto. {0} es el nombre del objeto en el idioma del cliente.</comment>
+  </data>
+  <data name="Settings_NavLabel" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Settings_PageIntro" xml:space="preserve">
+    <value>Cómo actúa Gardener, qué planta y cuándo te avisa.</value>
+  </data>
+  <data name="Garden_PageIntro" xml:space="preserve">
+    <value>Tus parcelas, lo que necesita cada una y cuándo.</value>
+  </data>
+  <data name="Goal_PageIntro" xml:space="preserve">
+    <value>Elige un cultivo y Gardener calcula cómo conseguirlo.</value>
+  </data>
+  <data name="Reminders_PageIntro" xml:space="preserve">
+    <value>Lo que hay que hacer en cada huerto que has visitado.</value>
+  </data>
+  <data name="Log_PageIntro" xml:space="preserve">
+    <value>Lo que Gardener ha hecho últimamente.</value>
+  </data>
+  <data name="Log_EmptyTitle" xml:space="preserve">
+    <value>Nada todavía</value>
+  </data>
+  <data name="Log_EmptyText" xml:space="preserve">
+    <value>Aquí aparecen los barridos, las siembras y los recordatorios a medida que ocurren.</value>
   </data>
 </root>

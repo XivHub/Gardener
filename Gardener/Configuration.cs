@@ -24,48 +24,48 @@ namespace Gardener
         // call site (see SchedulerPacing) so a run's pacing never reads as perfectly metronomic.
         // 800ms clears a server round trip with margin — most of the stalls this plugin has hit came
         // from acting before the game was ready, not from waiting too long.
-        public int StepDelayMs { get; set; } = 800;
+        public int StepDelayMs = 800;
         // Between finishing one bed and interacting with the next: a bigger boundary than one step to
         // the next within a bed, and where a stale addon from the previous bed is most likely to
         // still be closing.
-        public int BedDelayMs { get; set; } = 2200;
-        public int MenuTimeoutMs { get; set; } = 5000;        // per-step TimeLimitMS for "wait for addon"
-        public bool StopIfPlayerMoves { get; set; } = true;
-        public float MoveAbortDistance { get; set; } = 3.0f;  // yalms from the position where the run started
+        public int BedDelayMs = 2200;
+        public int MenuTimeoutMs = 5000;        // per-step TimeLimitMS for "wait for addon"
+        public bool StopIfPlayerMoves = true;
+        public float MoveAbortDistance = 3.0f;  // yalms from the position where the run started
         // Yalms from the player to the nearest patch centre, not to any one bed: every bed reports the
         // enclosing patch's own position, so this is the only distance there is to measure. A player
         // standing at a bed to work it is already several yalms from that centre, so the default has to
         // clear that gap with room to spare rather than sit right at it.
-        public float BedReachDistance { get; set; } = 10.0f;
-        public bool ConfirmBeforeRun { get; set; } = true;
+        public float BedReachDistance = 10.0f;
+        public bool ConfirmBeforeRun = true;
 
         // Planting defaults
-        public SoilPreference SoilForCross { get; set; } = SoilPreference.HighestThanalan;
-        public SoilPreference SoilForYield { get; set; } = SoilPreference.HighestShroud;
-        public uint FixedSoilItemId { get; set; } = 0;        // 0 = use the preference; non-zero pins one soil
+        public SoilPreference SoilForCross = SoilPreference.HighestThanalan;
+        public SoilPreference SoilForYield = SoilPreference.HighestShroud;
+        public uint FixedSoilItemId = 0;        // 0 = use the preference; non-zero pins one soil
 
         // Fertilizer
-        public bool FertilizeOnlyGrowing { get; set; } = true;    // never on a ripe bed; it does nothing
-        public int FertilizeCooldownMin { get; set; } = 60;       // per bed, game rule
-        public uint FixedFertilizerItemId { get; set; } = 0;      // 0 = use the first one held; non-zero pins one
+        public bool FertilizeOnlyGrowing = true;    // never on a ripe bed; it does nothing
+        public int FertilizeCooldownMin = 60;       // per bed, game rule
+        public uint FixedFertilizerItemId = 0;      // 0 = use the first one held; non-zero pins one
 
         // Reminders
-        public bool DtrEnabled { get; set; } = true;
-        public int WiltWarningHours { get; set; } = 6;            // lead time before predicted wilt
-        public bool ChatReminders { get; set; } = false;
-        public int ReminderIntervalMin { get; set; } = 30;
+        public bool DtrEnabled = true;
+        public int WiltWarningHours = 6;            // lead time before predicted wilt
+        public bool ChatReminders = false;
+        public int ReminderIntervalMin = 30;
 
         // On by default: someone running automation over their own garden wants to see each action
         // as it happens, unlike ChatReminders above, which is an opt-in periodic summary.
-        public bool NarrateSweepActions { get; set; } = true;
+        public bool NarrateSweepActions = true;
 
         // Data
-        public bool ShowDataGapWarnings { get; set; } = true;
-        public bool CollectGrowSamples { get; set; } = true;      // calibration
+        public bool ShowDataGapWarnings = true;
+        public bool CollectGrowSamples = true;      // calibration
 
         // Developer
-        public bool DevLog { get; set; } = false;
-        public string DevLogUrl { get; set; } = "";
+        public bool DevLog = false;
+        public string DevLogUrl = "";
 
         // Localization
         // "" follows Dalamud's own UiLanguage; "en"/"es" pins Gardener's UI regardless of it. No
@@ -73,7 +73,7 @@ namespace Gardener
         // applies to a config saved before this field existed, and the "a stored value beats a
         // changed default" rule above only bites when an *existing* default moves out from under a
         // saved value — there is no existing default here to move.
-        public string UiLanguageOverride { get; set; } = "";
+        public string UiLanguageOverride = "";
 
         [NonSerialized]
         private IDalamudPluginInterface? pluginInterface;

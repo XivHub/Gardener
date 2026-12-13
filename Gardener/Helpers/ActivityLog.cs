@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Numerics;
 using Gardener.Localization;
 using XivHubPluginKit.UI;
 
@@ -16,7 +15,7 @@ namespace Gardener.Helpers;
 /// </summary>
 public static class ActivityLog
 {
-    public readonly record struct Entry(string Time, string Message, Vector4 Color);
+    public readonly record struct Entry(string Time, string Message, Hub.Tone Tone);
 
     private const int MaxEntries = 60;
 
@@ -48,7 +47,7 @@ public static class ActivityLog
 
     public static void Notify(string message, bool chat = true, string? chatMessage = null)
     {
-        Add(message, HubStyle.Text);
+        Add(message, Hub.Tone.Default);
         if (chat && Plugin.C.NarrateSweepActions)
         {
             FlushPendingSkip();
@@ -58,7 +57,7 @@ public static class ActivityLog
 
     public static void Good_(string message, bool chat = true, string? chatMessage = null)
     {
-        Add(message, HubStyle.Good);
+        Add(message, Hub.Tone.Good);
         if (chat && Plugin.C.NarrateSweepActions)
         {
             FlushPendingSkip();
@@ -68,7 +67,7 @@ public static class ActivityLog
 
     public static void Warn_(string message, bool chat = true, string? chatMessage = null)
     {
-        Add(message, HubStyle.Warn);
+        Add(message, Hub.Tone.Warn);
         if (chat && Plugin.C.NarrateSweepActions)
         {
             FlushPendingSkip();
@@ -81,7 +80,7 @@ public static class ActivityLog
     /// pending count instead of printing another line — see the class summary.</summary>
     public static void SkippedBed(int bedNumber, string logMessage, string chatReason)
     {
-        Add(logMessage, HubStyle.Warn);
+        Add(logMessage, Hub.Tone.Warn);
 
         if (!Plugin.C.NarrateSweepActions)
             return;
@@ -120,9 +119,9 @@ public static class ActivityLog
         count = 0;
     }
 
-    private static void Add(string message, Vector4 color)
+    private static void Add(string message, Hub.Tone tone)
     {
-        buffer[head] = new Entry(DateTime.Now.ToString("HH:mm:ss"), message, color);
+        buffer[head] = new Entry(DateTime.Now.ToString("HH:mm:ss"), message, tone);
         head = (head + 1) % buffer.Length;
         if (count < buffer.Length) count++;
         Plugin.Telemetry?.Log(message);

@@ -7,7 +7,8 @@ contract those files rely on.
   2. a slot-index-set mismatch between a neutral value and its Spanish value;
   3. a Strings.resx entry with an empty <comment>;
   4. a string literal or $"..." reaching the player as display text: the first argument to an
-     ImGui text/widget call anywhere under Gardener/Windows/, or any $"..." anywhere under
+     ImGui text/widget call, or a text argument of an XivHub UI library call (Hub.Text, Hub.Primary,
+     a settings row's label, a table cell, ...; see HUB_TEXT_ARGS), anywhere under Gardener/Windows/, or any $"..." anywhere under
      Gardener/Windows/, Gardener/Planner/, Helpers/Reminders.cs, Helpers/DtrEntry.cs or
      Game/SoilSources.cs. A pure ##/###-id suffix is not display text; an ImGui popup
      identifier (OpenPopup/BeginPopup, which never draws its own name) is not display text
@@ -57,6 +58,62 @@ IMGUI_CALL_RE = re.compile(
     r"ImGui\.(" + "|".join(IMGUI_TEXT_FUNCS) + r")\(\s*(" + STR_LIT + r")"
 )
 IMGUI_TEXTCOLORED_RE = re.compile(r"ImGui\.TextColored\([^,]+,\s*(" + STR_LIT + r")")
+
+# XivHub UI library (Hub) calls and the argument positions that draw as visible text. The Settings,
+# table and facts scopes (s.Switch, t.Text, f.Row, ...) are matched by method name on any receiver,
+# since under Gardener/Windows/ those names only ever belong to the library's scopes.
+HUB_TEXT_ARGS = {
+    "Hub.Text": (0,), "Hub.Inline": (0,), "Hub.Caption": (0,), "Hub.Hint": (0,), "Hub.Badge": (0,),
+    "Hub.Pill": (0,), "Hub.Tip": (0,), "Hub.HelpMarker": (0,), "Hub.Section": (0, 1), "Hub.PageHeader": (0, 1),
+    "Hub.Primary": (0,), "Hub.Secondary": (0,), "Hub.Quiet": (0,), "Hub.Danger": (0,), "Hub.SmallButton": (0,),
+    "Hub.Button": (0,), "Hub.Link": (0,), "Hub.Switch": (0,), "Hub.Checkbox": (0,), "Hub.Radio": (0,),
+    "Hub.Chip": (0,), "Hub.Field": (0, 1), "Hub.Confirm": (0, 1), "Hub.Spinner": (0,), "Hub.Progress": (1, 2),
+    "Hub.Empty": (1, 2, 3), "Hub.Notice": (1, 2), "Hub.Collapsible": (1, 2), "Hub.SettingsGroup": (1,),
+    "Hub.ListItem": (1, 2, 5), "Hub.Stat": (1, 2, 3), "Hub.IconButton": (2,), "Hub.Search": (1,),
+    "Hub.Column.Stretch": (0,), "Hub.Column.Fit": (0,), "Hub.Column.Number": (0,), "Hub.Column.Fixed": (1,),
+    "Hub.Brand": (0,),
+}
+SCOPE_TEXT_ARGS = {
+    "Switch": (0, 1, 3), "Slider": (0, 1), "Number": (0, 1), "Input": (0, 1), "Choice": (0, 1), "Action": (0, 1, 2),
+    "Row": (0, 1, 2), "Text": (0, 1), "Badge": (0,), "Tip": (0,), "Group": (0, 1), "Custom": (0,),
+}
+HUB_CALL_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in sorted(HUB_TEXT_ARGS, key=len, reverse=True)) + r")\(")
+SCOPE_CALL_RE = re.compile(r"\b(?!Hub\b)[a-z]\w*\.(" + "|".join(SCOPE_TEXT_ARGS) + r")\(")
+
+
+def call_args(line: str, open_paren: int) -> list[str]:
+    """The top-level arguments of the call whose "(" is at open_paren, as far as this line goes; a call
+    continued on the next line yields the arguments written on this one."""
+    args, depth, start, i, in_str = [], 0, open_paren + 1, open_paren + 1, False
+    while i < len(line):
+        ch = line[i]
+        if in_str:
+            if ch == "\\":
+                i += 1
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                args.append(line[start:i].strip())
+                return args
+            depth -= 1
+        elif ch == "," and depth == 0:
+            args.append(line[start:i].strip())
+            start = i + 1
+        i += 1
+    args.append(line[start:].strip())
+    return args
+
+
+def literal_arg(arg: str) -> str | None:
+    """The literal's inner text when the whole argument (or a named argument's value) is one string literal."""
+    arg = re.sub(r"^\w+\s*:\s*", "", arg)
+    m = re.fullmatch(STR_LIT, arg)
+    return strip_literal(arg) if m else None
 INTERP_LIT_RE = re.compile(r'\$"(?:[^"\\]|\\.)*"')
 
 # Popup identifiers never draw their own text (BeginPopup/OpenPopup), so raw English there is an
@@ -137,6 +194,14 @@ def check_imgui_calls(path: Path, violations: list):
             lit = strip_literal(m.group(1))
             if is_display_text(lit):
                 violations.append((path, lineno, line.strip(), "ImGui.TextColored text argument"))
+        for regex, table, name in ((HUB_CALL_RE, HUB_TEXT_ARGS, None), (SCOPE_CALL_RE, SCOPE_TEXT_ARGS, None)):
+            for m in regex.finditer(line):
+                call = m.group(1)
+                args = call_args(line, m.end() - 1)
+                for index in table[call]:
+                    lit = literal_arg(args[index]) if index < len(args) else None
+                    if lit is not None and is_display_text(lit):
+                        violations.append((path, lineno, line.strip(), f"{call} argument {index + 1}"))
 
 
 def check_interpolated_strings(path: Path, violations: list):

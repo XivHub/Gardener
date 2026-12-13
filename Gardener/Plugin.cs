@@ -43,14 +43,10 @@ namespace Gardener
         public static TaskManager TaskManager { get; private set; } = null!;
         public static DevTelemetry Telemetry { get; private set; } = null!;
 
-        /// <summary>Shared across every XivHub plugin; see XivHubPluginKit/UI/THEME.md.</summary>
-        public static HubThemeConfigService ThemeConfig { get; private set; } = null!;
-
         public Configuration Configuration { get; init; }
         public static Configuration C { get; private set; } = null!;
         public WindowSystem WindowSystem = new("Gardener");
         private readonly MainWindow mainWindow;
-        private readonly ConfigWindow configWindow;
 
         /// <summary>What the DTR entry's click handler opens; it has no window reference of its own.</summary>
         public static MainWindow? MainWindowInstance { get; private set; }
@@ -68,10 +64,8 @@ namespace Gardener
             // Strings through the right culture instead of flashing English for one tick.
             ApplyLanguage(PluginInterface.UiLanguage);
 
-            ThemeConfig = new HubThemeConfigService(
-                PluginInterface.GetPluginConfigDirectory(),
+            Hub.Init(PluginInterface.UiBuilder, PluginInterface.GetPluginConfigDirectory(),
                 (msg, ex) => Logger.Warning(ex, msg));
-            HubStyle.Init(ThemeConfig);
 
             // Touch SeedTable now so its load-time validation against the live GardeningSeed
             // sheet runs at startup, not lazily the first time a window happens to read it.
@@ -89,10 +83,8 @@ namespace Gardener
                 err => Logger.Debug($"DevLog post failed: {err}"));
 
             mainWindow = new MainWindow(this.Configuration);
-            configWindow = new ConfigWindow(this.Configuration);
             MainWindowInstance = mainWindow;
             WindowSystem.AddWindow(mainWindow);
-            WindowSystem.AddWindow(configWindow);
             DtrEntry.Init();
 
             CommandManager.AddHandler(commandName, new CommandInfo(OnCommand)
@@ -105,7 +97,7 @@ namespace Gardener
 
             PluginInterface.UiBuilder.Draw += DrawUI;
             PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
-            PluginInterface.UiBuilder.OpenConfigUi += ToggleConfigUi;
+            PluginInterface.UiBuilder.OpenConfigUi += OpenSettings;
             PluginInterface.LanguageChanged += OnLanguageChanged;
             Framework.Update += OnFrameworkUpdate;
             ClientState.Logout += OnLogout;
@@ -183,12 +175,12 @@ namespace Gardener
 
             PluginInterface.UiBuilder.Draw -= DrawUI;
             PluginInterface.UiBuilder.OpenMainUi -= ToggleMainUi;
-            PluginInterface.UiBuilder.OpenConfigUi -= ToggleConfigUi;
+            PluginInterface.UiBuilder.OpenConfigUi -= OpenSettings;
             PluginInterface.LanguageChanged -= OnLanguageChanged;
 
             WindowSystem.RemoveAllWindows();
             mainWindow.Dispose();
-            configWindow.Dispose();
+            Hub.Dispose();
 
             CommandManager.RemoveHandler(commandName);
 
@@ -214,7 +206,7 @@ namespace Gardener
 
         private void ToggleMainUi() => mainWindow.Toggle();
 
-        private void ToggleConfigUi() => configWindow.Toggle();
+        private void OpenSettings() => mainWindow.OpenSettings();
 
         /// <summary>
         /// One wrap point for the whole plugin: no window class knows the theme
@@ -229,12 +221,12 @@ namespace Gardener
             DebugDump.DrainClipboard();
 
             // Roughly 68 style pushes and their pops, every frame, for however long the game runs:
-            // worth skipping entirely when neither window is on screen. Pop is a no-op when nothing
+            // worth skipping entirely when the window is not on screen. Pop is a no-op when nothing
             // was pushed, so it stays unconditional and the try/finally keeps its guarantee.
-            if (mainWindow.IsOpen || configWindow.IsOpen)
-                HubStyle.Push();
+            if (mainWindow.IsOpen)
+                Hub.Theme.Push();
             try { WindowSystem.Draw(); }
-            finally { HubStyle.Pop(); }
+            finally { Hub.Theme.Pop(); }
         }
     }
 }

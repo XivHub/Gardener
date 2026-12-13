@@ -8,7 +8,7 @@ namespace Gardener.Helpers;
 
 /// <summary>
 /// The DTR (server info bar) entry: Dalamud chrome drawn outside <c>Plugin.DrawUI</c>'s own
-/// <c>HubStyle.Push</c>/<c>Pop</c> wrap, by construction — nothing here touches the theme. Text and
+/// <c>Hub.Theme.Push</c>/<c>Pop</c> wrap, by construction — nothing here touches the theme. Text and
 /// tooltip are rewritten only when <see cref="Reminders"/>' counts actually change, never per frame.
 /// </summary>
 public static class DtrEntry

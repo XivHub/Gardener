@@ -132,237 +132,229 @@
     <value>{0} improves quality.</value>
     <comment>SoilSources.Does(SoilFamily.LaNoscean, ...). {0} is the resolved soil item's real name (a client-language item name), the sentence's own subject.</comment>
   </data>
-  <data name="Config_WindowTitle" xml:space="preserve">
-    <value>Gardener Settings</value>
-    <comment>ConfigWindow's own constructor, the visible half of the "Gardener Settings###GardenerConfig" window title. "Gardener" is the plugin name (do-not-translate register) and stays literal inside the phrase; the "###GardenerConfig" id suffix is appended outside this key and never translated.</comment>
-  </data>
   <data name="Config_Language_Label" xml:space="preserve">
     <value>UI language</value>
-    <comment>ConfigWindow.DrawLanguageCombo: the combo's own label.</comment>
+    <comment>MainWindow.DrawLanguageChoice: the field label.</comment>
   </data>
   <data name="Config_Language_Automatic" xml:space="preserve">
     <value>Automatic (follow Dalamud)</value>
-    <comment>ConfigWindow.DrawLanguageCombo, first combo entry: follows Dalamud's own UiLanguage rather than pinning one.</comment>
+    <comment>MainWindow.DrawLanguageChoice, first option: follows Dalamud's own UiLanguage rather than pinning one.</comment>
   </data>
   <data name="Config_Language_English" xml:space="preserve">
     <value>English</value>
-    <comment>ConfigWindow.DrawLanguageCombo, second combo entry. An endonym, deliberately not translated: reads the same in Strings.es.resx as here.</comment>
+    <comment>MainWindow.DrawLanguageChoice, second option. An endonym, deliberately not translated: reads the same in Strings.es.resx as here.</comment>
   </data>
   <data name="Config_Language_Spanish" xml:space="preserve">
     <value>Español</value>
-    <comment>ConfigWindow.DrawLanguageCombo, third combo entry. An endonym, deliberately not translated: reads the same in Strings.es.resx as here.</comment>
+    <comment>MainWindow.DrawLanguageChoice, third option. An endonym, deliberately not translated: reads the same in Strings.es.resx as here.</comment>
   </data>
   <data name="Config_Automation_Header" xml:space="preserve">
     <value>Automation</value>
-    <comment>ConfigWindow.DrawAutomationSection section header.</comment>
+    <comment>MainWindow.DrawAutomationSettings group title.</comment>
   </data>
   <data name="Config_Automation_StepDelayMs" xml:space="preserve">
     <value>Delay between actions (ms)</value>
-    <comment>ConfigWindow.DrawAutomationSection, StepDelayMs slider label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, StepDelayMs setting label.</comment>
   </data>
   <data name="Config_Automation_SlowerReliable" xml:space="preserve">
     <value>Raising this makes runs slower but more reliable.</value>
-    <comment>ConfigWindow.DrawAutomationSection, shared note under both the StepDelayMs and BedDelayMs sliders.</comment>
+    <comment>MainWindow.DrawAutomationSettings, the description shared by the StepDelayMs and BedDelayMs settings.</comment>
   </data>
   <data name="Config_Automation_BedDelayMs" xml:space="preserve">
     <value>Delay between beds (ms)</value>
-    <comment>ConfigWindow.DrawAutomationSection, BedDelayMs slider label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, BedDelayMs setting label.</comment>
   </data>
   <data name="Config_Automation_MenuTimeoutMs" xml:space="preserve">
     <value>Menu wait timeout (ms)</value>
-    <comment>ConfigWindow.DrawAutomationSection, MenuTimeoutMs slider label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, MenuTimeoutMs setting label.</comment>
   </data>
   <data name="Config_Automation_StopIfPlayerMoves" xml:space="preserve">
     <value>Stop a run if I move</value>
-    <comment>ConfigWindow.DrawAutomationSection, StopIfPlayerMoves checkbox label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, StopIfPlayerMoves switch label.</comment>
   </data>
   <data name="Config_Automation_MoveAbortDistance" xml:space="preserve">
     <value>Distance that counts as moved away (yalms)</value>
-    <comment>ConfigWindow.DrawAutomationSection, MoveAbortDistance slider label, shown only while StopIfPlayerMoves is on.</comment>
+    <comment>MainWindow.DrawAutomationSettings, MoveAbortDistance setting label, shown only while StopIfPlayerMoves is on.</comment>
   </data>
   <data name="Config_Automation_BedReachDistance" xml:space="preserve">
     <value>Reach distance to start a run (yalms)</value>
-    <comment>ConfigWindow.DrawAutomationSection, BedReachDistance slider label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, BedReachDistance setting label.</comment>
   </data>
   <data name="Config_Automation_ConfirmBeforeRun" xml:space="preserve">
     <value>Confirm before running a sweep</value>
-    <comment>ConfigWindow.DrawAutomationSection, ConfirmBeforeRun checkbox label.</comment>
+    <comment>MainWindow.DrawAutomationSettings, ConfirmBeforeRun switch label.</comment>
   </data>
   <data name="Config_Planting_Header" xml:space="preserve">
     <value>Planting defaults</value>
-    <comment>ConfigWindow.DrawPlantingSection section header.</comment>
+    <comment>MainWindow.DrawPlantingSettings group title.</comment>
   </data>
   <data name="Config_Planting_Intro" xml:space="preserve">
     <value>Which topsoil to reach for when the plugin plants for you.</value>
-    <comment>ConfigWindow.DrawPlantingSection, intro note above the two soil combos.</comment>
+    <comment>MainWindow.DrawPlantingSettings, the help behind the "?" of both soil choices.</comment>
   </data>
   <data name="Config_Planting_SoilForCross" xml:space="preserve">
     <value>Soil for a crossbreed step</value>
-    <comment>ConfigWindow.DrawPlantingSection, SoilForCross combo label.</comment>
+    <comment>MainWindow.DrawPlantingSettings, SoilForCross choice label.</comment>
   </data>
   <data name="Config_Planting_SoilForYield" xml:space="preserve">
     <value>Soil for a yield step</value>
-    <comment>ConfigWindow.DrawPlantingSection, SoilForYield combo label.</comment>
+    <comment>MainWindow.DrawPlantingSettings, SoilForYield choice label.</comment>
   </data>
   <data name="Config_Planting_PinnedSoilHeader" xml:space="preserve">
     <value>Pinned soil</value>
-    <comment>ConfigWindow.DrawPlantingSection, sub-header shown above DrawFixedSoilPicker when either soil preference is Fixed.</comment>
+    <comment>MainWindow.DrawPlantingSettings, the pinned-soil setting's label, shown when either soil preference is Fixed.</comment>
   </data>
   <data name="Config_NotHeld" xml:space="preserve">
     <value>(not held)</value>
-    <comment>ConfigWindow.DrawFixedSoilPicker and DrawFixedFertilizerPicker: shown beside a pinnable item's radio button when the player is not currently carrying it.</comment>
+    <comment>MainWindow.HeldLabel: appended to a pinnable item's name in the pinned soil and fertilizer lists when the player is not currently carrying it.</comment>
   </data>
   <data name="Config_SoilPreference_HighestThanalan" xml:space="preserve">
     <value>Highest-grade Thanalan Topsoil (best intercross rate)</value>
-    <comment>ConfigWindow.SoilPreferenceLabels[0], indexed to SoilPreference.HighestThanalan by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
+    <comment>MainWindow.SoilPreferenceLabels[0], indexed to SoilPreference.HighestThanalan by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
   </data>
   <data name="Config_SoilPreference_HighestShroud" xml:space="preserve">
     <value>Highest-grade Shroud Topsoil (best yield)</value>
-    <comment>ConfigWindow.SoilPreferenceLabels[1], indexed to SoilPreference.HighestShroud by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
+    <comment>MainWindow.SoilPreferenceLabels[1], indexed to SoilPreference.HighestShroud by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
   </data>
   <data name="Config_SoilPreference_HighestLaNoscean" xml:space="preserve">
     <value>Highest-grade La Noscean Topsoil (Potting Soil-equivalent)</value>
-    <comment>ConfigWindow.SoilPreferenceLabels[2], indexed to SoilPreference.HighestLaNoscean by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
+    <comment>MainWindow.SoilPreferenceLabels[2], indexed to SoilPreference.HighestLaNoscean by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
   </data>
   <data name="Config_SoilPreference_Fixed" xml:space="preserve">
     <value>One specific soil, pinned below</value>
-    <comment>ConfigWindow.SoilPreferenceLabels[3], indexed to SoilPreference.Fixed by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
+    <comment>MainWindow.SoilPreferenceLabels[3], indexed to SoilPreference.Fixed by declaration order - keep the array index and this key in lockstep with the enum, never reorder one without the other.</comment>
   </data>
   <data name="Config_Fertilizer_Header" xml:space="preserve">
     <value>Fertilizer</value>
-    <comment>ConfigWindow.DrawFertilizerSection section header.</comment>
+    <comment>MainWindow.DrawFertilizerSettings group title.</comment>
   </data>
   <data name="Config_Fertilizer_OnlyGrowing" xml:space="preserve">
     <value>Only fertilize a growing bed</value>
-    <comment>ConfigWindow.DrawFertilizerSection, FertilizeOnlyGrowing checkbox label.</comment>
+    <comment>MainWindow.DrawFertilizerSettings, FertilizeOnlyGrowing switch label.</comment>
   </data>
   <data name="Config_Fertilizer_CooldownMinutes" xml:space="preserve">
     <value>Cooldown per bed (minutes)</value>
-    <comment>ConfigWindow.DrawFertilizerSection, FertilizeCooldownMin slider label.</comment>
+    <comment>MainWindow.DrawFertilizerSettings, FertilizeCooldownMin setting label.</comment>
   </data>
   <data name="Config_Fertilizer_CooldownNote" xml:space="preserve">
     <value>The game accepts one application per bed per hour regardless of this setting; a shorter cooldown here just tries earlier and gets refused.</value>
-    <comment>ConfigWindow.DrawFertilizerSection, note under the cooldown slider.</comment>
+    <comment>MainWindow.DrawFertilizerSettings, the help behind the cooldown setting's "?".</comment>
   </data>
   <data name="Config_Fertilizer_WhichHeader" xml:space="preserve">
     <value>Which fertilizer to use</value>
-    <comment>ConfigWindow.DrawFertilizerSection, sub-header above DrawFixedFertilizerPicker.</comment>
+    <comment>MainWindow.DrawFertilizerSettings, the pinned-fertilizer setting's label.</comment>
   </data>
   <data name="Config_Fertilizer_AutomaticFirstHeld" xml:space="preserve">
     <value>Automatic (first one held)</value>
-    <comment>ConfigWindow.DrawFixedFertilizerPicker, the radio button for FixedFertilizerItemId 0 (no item pinned).</comment>
+    <comment>MainWindow.DrawFertilizerSettings, the pinned-fertilizer option for FixedFertilizerItemId 0 (no item pinned).</comment>
   </data>
   <data name="Config_Reminders_Header" xml:space="preserve">
     <value>Reminders</value>
-    <comment>ConfigWindow.DrawRemindersSection section header.</comment>
+    <comment>MainWindow.DrawReminderSettings group title.</comment>
   </data>
   <data name="Config_Reminders_ShowDtr" xml:space="preserve">
     <value>Show reminder counts on the server info bar</value>
-    <comment>ConfigWindow.DrawRemindersSection, DtrEnabled checkbox label.</comment>
+    <comment>MainWindow.DrawReminderSettings, DtrEnabled switch label.</comment>
   </data>
   <data name="Config_Reminders_ChatEcho" xml:space="preserve">
     <value>Echo reminders to chat</value>
-    <comment>ConfigWindow.DrawRemindersSection, ChatReminders checkbox label.</comment>
+    <comment>MainWindow.DrawReminderSettings, ChatReminders switch label.</comment>
   </data>
   <data name="Config_Reminders_WiltWarningHours" xml:space="preserve">
     <value>Warn this many hours before a bed wilts</value>
-    <comment>ConfigWindow.DrawRemindersSection, WiltWarningHours slider label.</comment>
+    <comment>MainWindow.DrawReminderSettings, WiltWarningHours setting label.</comment>
   </data>
   <data name="Config_Reminders_ChatIntervalMinutes" xml:space="preserve">
     <value>Chat reminder interval (minutes)</value>
-    <comment>ConfigWindow.DrawRemindersSection, ReminderIntervalMin slider label.</comment>
+    <comment>MainWindow.DrawReminderSettings, ReminderIntervalMin setting label.</comment>
   </data>
   <data name="Config_Reminders_NarrateSweeps" xml:space="preserve">
     <value>Narrate sweeps in chat</value>
-    <comment>ConfigWindow.DrawRemindersSection, NarrateSweepActions checkbox label.</comment>
+    <comment>MainWindow.DrawReminderSettings, NarrateSweepActions switch label.</comment>
   </data>
   <data name="Config_Reminders_NarrateSweepsNote" xml:space="preserve">
     <value>Prints a line in chat as a sweep tends, fertilizes, harvests, plants or skips each bed.</value>
-    <comment>ConfigWindow.DrawRemindersSection, note under the NarrateSweepActions checkbox.</comment>
+    <comment>MainWindow.DrawReminderSettings, the help behind the NarrateSweepActions setting's "?".</comment>
   </data>
   <data name="Config_Data_Header" xml:space="preserve">
     <value>Data health</value>
-    <comment>ConfigWindow.DrawDataSection section header.</comment>
+    <comment>MainWindow.DrawDataSettings group title.</comment>
   </data>
   <data name="Config_Data_CollectGrowSamples" xml:space="preserve">
     <value>Record how long your own crops take to mature and become harvestable</value>
-    <comment>ConfigWindow.DrawDataSection, CollectGrowSamples checkbox label.</comment>
+    <comment>MainWindow.DrawDataSettings, CollectGrowSamples switch label.</comment>
   </data>
   <data name="Config_Data_CollectGrowSamplesNote" xml:space="preserve">
     <value>Narrows the harvest window in the Reminders tab from your own garden's timing.</value>
-    <comment>ConfigWindow.DrawDataSection, note under the CollectGrowSamples checkbox.</comment>
+    <comment>MainWindow.DrawDataSettings, the help behind the CollectGrowSamples setting's "?".</comment>
   </data>
   <data name="Config_Data_ShowGapWarnings" xml:space="preserve">
     <value>Show data gap warnings</value>
-    <comment>ConfigWindow.DrawDataSection, ShowDataGapWarnings checkbox label.</comment>
+    <comment>MainWindow.DrawDataSettings, ShowDataGapWarnings switch label.</comment>
   </data>
   <data name="Config_Data_Generated" xml:space="preserve">
     <value>Generated {0}</value>
-    <comment>ConfigWindow.DrawDataSection, provenance line. {0} is SeedTable.Provenance.Generated, a raw build-timestamp string, not a client-language name.</comment>
+    <comment>MainWindow.DrawDataGaps, provenance line. {0} is SeedTable.Provenance.Generated, a raw build-timestamp string, not a client-language name.</comment>
   </data>
   <data name="Config_Data_LotlabCommit" xml:space="preserve">
     <value>Lotlab commit {0}</value>
-    <comment>ConfigWindow.DrawDataSection, provenance line. "Lotlab" names the upstream data source and stays literal; {0} is SeedTable.Provenance.LotlabCommit, a raw commit-hash string, not a client-language name.</comment>
+    <comment>MainWindow.DrawDataGaps, provenance line. "Lotlab" names the upstream data source and stays literal; {0} is SeedTable.Provenance.LotlabCommit, a raw commit-hash string, not a client-language name.</comment>
   </data>
   <data name="Config_Data_Nick75gCommit" xml:space="preserve">
     <value>nick75g commit {0}</value>
-    <comment>ConfigWindow.DrawDataSection, provenance line. "nick75g" names the upstream data source and stays literal; {0} is SeedTable.Provenance.Nick75gCommit, a raw commit-hash string, not a client-language name.</comment>
+    <comment>MainWindow.DrawDataGaps, provenance line. "nick75g" names the upstream data source and stays literal; {0} is SeedTable.Provenance.Nick75gCommit, a raw commit-hash string, not a client-language name.</comment>
   </data>
   <data name="Config_Data_XivapiSchema" xml:space="preserve">
     <value>XIVAPI schema {0}</value>
-    <comment>ConfigWindow.DrawDataSection, provenance line. "XIVAPI" names the upstream data source and stays literal; {0} is SeedTable.Provenance.XivapiSchema, a raw version string, not a client-language name.</comment>
+    <comment>MainWindow.DrawDataGaps, provenance line. "XIVAPI" names the upstream data source and stays literal; {0} is SeedTable.Provenance.XivapiSchema, a raw version string, not a client-language name.</comment>
   </data>
   <data name="Config_Data_XivapiVersion" xml:space="preserve">
     <value>XIVAPI version {0}</value>
-    <comment>ConfigWindow.DrawDataSection, provenance line. "XIVAPI" names the upstream data source and stays literal; {0} is SeedTable.Provenance.XivapiVersion, a raw version string, not a client-language name.</comment>
+    <comment>MainWindow.DrawDataGaps, provenance line. "XIVAPI" names the upstream data source and stays literal; {0} is SeedTable.Provenance.XivapiVersion, a raw version string, not a client-language name.</comment>
   </data>
   <data name="Config_Data_GapBundledMissing" xml:space="preserve">
     <value>Bundled rows missing from the live sheet</value>
-    <comment>ConfigWindow.DrawDataSection, DrawGapList label for gaps.BundledRowsMissingFromSheet.</comment>
+    <comment>MainWindow.DrawDataGaps, DrawGapList label for gaps.BundledRowsMissingFromSheet.</comment>
   </data>
   <data name="Config_Data_GapLiveMissing" xml:space="preserve">
     <value>Live outdoor rows missing from the bundle</value>
-    <comment>ConfigWindow.DrawDataSection, DrawGapList label for gaps.LiveRowsMissingFromBundle.</comment>
+    <comment>MainWindow.DrawDataGaps, DrawGapList label for gaps.LiveRowsMissingFromBundle.</comment>
   </data>
   <data name="Config_Data_GapNoGrowTime" xml:space="preserve">
     <value>Rows with no grow time</value>
-    <comment>ConfigWindow.DrawDataSection, DrawGapList label for gaps.RowsWithNoGrowTime.</comment>
+    <comment>MainWindow.DrawDataGaps, DrawGapList label for gaps.RowsWithNoGrowTime.</comment>
   </data>
   <data name="Config_Data_GapNoCrossData" xml:space="preserve">
     <value>Rows absent from the cross data</value>
-    <comment>ConfigWindow.DrawDataSection, DrawGapList label for gaps.RowsAbsentFromCrossData.</comment>
+    <comment>MainWindow.DrawDataGaps, DrawGapList label for gaps.RowsAbsentFromCrossData.</comment>
   </data>
   <data name="Config_Data_GapSoilMissing" xml:space="preserve">
     <value>Live soils missing from the soil table</value>
-    <comment>ConfigWindow.DrawDataSection, DrawGapList label for GardeningItems.LiveSoilsMissingFromTable.</comment>
-  </data>
-  <data name="Config_GapCountHeader" xml:space="preserve">
-    <value>{0} ({1})</value>
-    <comment>ConfigWindow.DrawGapList: the CollapsingHeader text before its "###gap-{id}" identity suffix. {0} is the already-localized gap-list label (one of the Config_Data_Gap* keys above); {1} is the gap count, formatted through Formats.Number.</comment>
+    <comment>MainWindow.DrawDataGaps, DrawGapList label for GardeningItems.LiveSoilsMissingFromTable.</comment>
   </data>
   <data name="Config_Theme_Header" xml:space="preserve">
     <value>Appearance</value>
-    <comment>ConfigWindow.DrawThemeSection section header.</comment>
+    <comment>MainWindow.DrawSettingsPage, the Appearance fold's title.</comment>
   </data>
   <data name="Config_Theme_SharedNote" xml:space="preserve">
     <value>Shared with every XivHub plugin.</value>
-    <comment>ConfigWindow.DrawThemeSection, note above the shared theme editor.</comment>
+    <comment>MainWindow.DrawSettingsPage, the Appearance fold's meta text.</comment>
   </data>
   <data name="Config_Developer_Header" xml:space="preserve">
     <value>Developer</value>
-    <comment>ConfigWindow.Draw, the "Developer###developerHeader" CollapsingHeader text.</comment>
+    <comment>MainWindow.DrawDeveloperSettings group title.</comment>
   </data>
   <data name="Config_Developer_TelemetryDesc" xml:space="preserve">
     <value>Streams live activity + state snapshots to a local log server.</value>
-    <comment>ConfigWindow.Draw, Developer block intro line.</comment>
+    <comment>MainWindow.DrawDeveloperSettings, the DevLog setting's description.</comment>
   </data>
   <data name="Config_Developer_EnableTelemetry" xml:space="preserve">
     <value>Enable dev telemetry</value>
-    <comment>ConfigWindow.Draw, Developer block, DevLog checkbox label.</comment>
+    <comment>MainWindow.DrawDeveloperSettings, DevLog switch label.</comment>
   </data>
   <data name="Config_Developer_LogUrl" xml:space="preserve">
     <value>Log server URL</value>
-    <comment>ConfigWindow.Draw, Developer block, DevLogUrl text input label.</comment>
+    <comment>MainWindow.DrawDeveloperSettings, DevLogUrl text input label.</comment>
   </data>
   <data name="Command_HelpMessage" xml:space="preserve">
     <value>Open the Gardener window. Subcommands: dump, dump menu.</value>
@@ -378,11 +370,11 @@
   </data>
   <data name="Garden_TabLabel" xml:space="preserve">
     <value>Garden</value>
-    <comment>MainWindow.Draw, the visible half of "Garden###gardenTab" (kept with its "###gardenTab" id suffix - BeginTabItem's identity, and so which tab stays selected across a redraw, comes from GetID(label)). The Goal and Log tab labels are keyed in their own phases.</comment>
+    <comment>MainWindow.Draw, the Garden page's label in the sidebar and its page title.</comment>
   </data>
   <data name="Reminders_TabLabel" xml:space="preserve">
     <value>Reminders</value>
-    <comment>MainWindow.Draw, the visible half of "Reminders###remindersTab" (kept with its "###remindersTab" id suffix, see Garden_TabLabel).</comment>
+    <comment>MainWindow.Draw, the Reminders page's label in the sidebar and its page title.</comment>
   </data>
   <data name="Garden_NoPatches" xml:space="preserve">
     <value>No patches discovered. Stand in an outdoor housing plot.</value>
@@ -430,19 +422,19 @@
   </data>
   <data name="Garden_ColBed" xml:space="preserve">
     <value>Bed</value>
-    <comment>MainWindow.DrawBedTable, the bed-number column header (kept with its "###col-bed" id suffix - a Resizable table's TableHeader widget keys off GetID(label), so a translated label must not read as a different column from the one the player already resized).</comment>
+    <comment>MainWindow.DrawBedTable, the bed-number column header.</comment>
   </data>
   <data name="Garden_ColCrop" xml:space="preserve">
     <value>Crop</value>
-    <comment>MainWindow.DrawBedTable column header (kept with its "###col-crop" id suffix, see Garden_ColBed).</comment>
+    <comment>MainWindow.DrawBedTable, the crop column header.</comment>
   </data>
   <data name="Garden_ColGrowth" xml:space="preserve">
     <value>Growth</value>
-    <comment>MainWindow.DrawBedTable column header (kept with its "###col-growth" id suffix, see Garden_ColBed). The column itself carries no header text at the widget level beyond this label - StageIndicator draws four pips, a 1-4 growth meter, not a bed picture.</comment>
+    <comment>MainWindow.DrawBedTable, the growth column header. The column itself carries no header text at the widget level beyond this label - StageIndicator draws four pips, a 1-4 growth meter, not a bed picture.</comment>
   </data>
   <data name="Garden_ColWhen" xml:space="preserve">
     <value>When</value>
-    <comment>MainWindow.DrawBedTable column header (kept with its "###col-when" id suffix, see Garden_ColBed). Holds DrawWhenCell's one-sentence readiness summary; confidence, uncertainty and the exact window live in the Crop/Growth cell's tooltip instead.</comment>
+    <comment>MainWindow.DrawBedTable, the "when" column header. Holds WhenCell's one-sentence readiness summary; confidence, uncertainty and the exact window live in the Crop/Growth cell's tooltip instead.</comment>
   </data>
   <data name="Garden_NoDataForPatch" xml:space="preserve">
     <value>no data for this patch</value>
@@ -770,7 +762,7 @@
   </data>
   <data name="Goal_TabLabel" xml:space="preserve">
     <value>Goal</value>
-    <comment>MainWindow.Draw, the visible half of "Goal###goalTab" (kept with its "###goalTab" id suffix, see Garden_TabLabel for why).</comment>
+    <comment>MainWindow.Draw, the Goal page's label in the sidebar and its page title.</comment>
   </data>
   <data name="Goal_CurrentGoal" xml:space="preserve">
     <value>Goal: {0}</value>
@@ -795,10 +787,6 @@
   <data name="Goal_PickerSearchHint" xml:space="preserve">
     <value>Search</value>
     <comment>MainWindow.DrawGoalPicker, InputTextWithHint placeholder for the "##goalSearch" search box.</comment>
-  </data>
-  <data name="Goal_PickerRowLabel" xml:space="preserve">
-    <value>{0}   {1}</value>
-    <comment>MainWindow.DrawGoalPicker, one seed row's Selectable label (kept with its own "##goalpick-{row}" id suffix, appended outside this key). {0} is the produce name, a client-language name; {1} is the already-localized PickerTag phrase (Goal_TagGatherable / Goal_TagCrossbreedOnly / Goal_TagNoCrossData).</comment>
   </data>
   <data name="Goal_TagGatherable" xml:space="preserve">
     <value>you can buy or gather this</value>
@@ -886,7 +874,7 @@
   </data>
   <data name="Goal_StepHeader" xml:space="preserve">
     <value>Step {0}: {1}</value>
-    <comment>MainWindow.DrawGoalStepGroup, the visible half of the "###goalstep-{number}"-suffixed CollapsingHeader (id suffix appended outside this key, keyed off the step number rather than the title - see the code comment at the call site). {0} is the step's Number, an integer via Formats.Number; {1} is GoalStep.Title, generated by Planner/GoalRoute.cs (Phase 6 scope) and rendered here as-is.</comment>
+    <comment>MainWindow.DrawGoalStepGroup, a step fold's title (the fold's id is "goalstep-" plus the step number, never this text). {0} is the step's Number, an integer via Formats.Number; {1} is GoalStep.Title, generated by Planner/GoalRoute.cs (Phase 6 scope) and rendered here as-is.</comment>
   </data>
   <data name="Goal_MarkerNow" xml:space="preserve">
     <value>Now</value>
@@ -1586,7 +1574,7 @@
   </data>
   <data name="Log_TabLabel" xml:space="preserve">
     <value>Log</value>
-    <comment>MainWindow.Draw, the fourth tab bar label; ###logTab keeps the ImGui tab identity stable across a language switch (see Task 1.8).</comment>
+    <comment>MainWindow.Draw, the Log page's label in the sidebar and its page title.</comment>
   </data>
   <data name="Log_EntryLine" xml:space="preserve">
     <value>[{0}] {1}</value>
@@ -1951,5 +1939,37 @@
   <data name="Goal_ObtainSoilNoteSame" xml:space="preserve">
     <value>You will also need {0} later in this route.</value>
     <comment>GoalRoute.AddObtainSteps, first obtain step, when the cross and yield soil preferences resolve to the same item. {0} is a client-language soil item name from GardeningItems.SoilName; the sibling Goal_ObtainSoilNote names two.</comment>
+  </data>
+  <data name="Settings_NavLabel" xml:space="preserve">
+    <value>Settings</value>
+    <comment>MainWindow sidebar: the Settings page's nav label.</comment>
+  </data>
+  <data name="Settings_PageIntro" xml:space="preserve">
+    <value>How Gardener runs, plants and reminds you.</value>
+    <comment>MainWindow Settings page: the one-line intro under the page title.</comment>
+  </data>
+  <data name="Garden_PageIntro" xml:space="preserve">
+    <value>Your beds, what each one needs, and when.</value>
+    <comment>MainWindow Garden page: the one-line intro under the page title.</comment>
+  </data>
+  <data name="Goal_PageIntro" xml:space="preserve">
+    <value>Pick a crop, and Gardener works out how to grow it.</value>
+    <comment>MainWindow Goal page: the one-line intro under the page title.</comment>
+  </data>
+  <data name="Reminders_PageIntro" xml:space="preserve">
+    <value>What needs doing in every garden you have visited.</value>
+    <comment>MainWindow Reminders page: the one-line intro under the page title.</comment>
+  </data>
+  <data name="Log_PageIntro" xml:space="preserve">
+    <value>What Gardener has done recently.</value>
+    <comment>MainWindow Log page: the one-line intro under the page title.</comment>
+  </data>
+  <data name="Log_EmptyTitle" xml:space="preserve">
+    <value>Nothing yet</value>
+    <comment>MainWindow Log page: the empty-state title when the activity log holds no entries.</comment>
+  </data>
+  <data name="Log_EmptyText" xml:space="preserve">
+    <value>Sweeps, plantings and reminders are listed here as they happen.</value>
+    <comment>MainWindow Log page: the empty-state sentence under Log_EmptyTitle.</comment>
   </data>
 </root>

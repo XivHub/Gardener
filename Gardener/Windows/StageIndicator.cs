@@ -36,7 +36,7 @@ public static class StageIndicator
     }
 
     /// <summary>Draws <paramref name="stage"/> filled pips (clamped to 1..4) in <paramref name="color"/>,
-    /// followed by hollow pips out to four in <see cref="HubStyle.Faint"/>. <c>Draw(0, ...)</c> draws
+    /// followed by hollow pips out to four in <see cref="Hub.Palette.Faint"/>. <c>Draw(0, ...)</c> draws
     /// nothing at all — an empty bed's growth cell stays blank rather than showing four hollow dots.</summary>
     public static void Draw(int stage, Vector4 color)
     {
@@ -54,7 +54,7 @@ public static class StageIndicator
         var origin = ImGui.GetCursorScreenPos();
         var filled = Math.Clamp(stage, 0, PipCount);
         var filledColor = ImGui.ColorConvertFloat4ToU32(color);
-        var hollowColor = ImGui.ColorConvertFloat4ToU32(HubStyle.Faint);
+        var hollowColor = ImGui.ColorConvertFloat4ToU32(Hub.Palette.Faint);
 
         for (var i = 0; i < PipCount; i++)
         {
