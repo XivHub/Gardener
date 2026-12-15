@@ -129,7 +129,7 @@ namespace Gardener.Windows
                 .OrderBy(SeedItems.ProduceName)
                 .ToList();
 
-            using var scroll = Hub.Scroll("goalPickerList", MathF.Max(Hub.Px(220), ImGui.GetContentRegionAvail().Y));
+            using var scroll = Hub.Scroll("goalPickerList", Hub.FillHeight(220));
             foreach (var row in rows)
             {
                 var produceName = SeedItems.ProduceName(row);
